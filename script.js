@@ -1,337 +1,87 @@
-/* ==================================================
-   ELEMENTOS DA TELA 1
-================================================== */
+const meuUpload = document.getElementById("meuUpload");
+const fotoPerfil = document.getElementById("fotoPerfil");
+const campoNome = document.getElementById("nome");
+const botaoContinuar = document.getElementById("salvar");
 
-const inputUpload =
-    document.getElementById("meu-upload");
-
-const previewFoto =
-    document.getElementById("previewFoto");
-
-const fotoPlaceholder =
-    document.getElementById("fotoPlaceholder");
-
-const nomeInput =
-    document.getElementById("nome");
-
-const btnContinuar =
-    document.getElementById("btnContinuar");
+let nome = "";
+let url_imagem = "";
 
 
-/* ==================================================
-   ELEMENTOS DA TELA 2
-================================================== */
+//escolher foto
 
-const telaPerfil =
-    document.getElementById("telaPerfil");
+inputFoto.addEventListener("change", function (event) {
 
-const telaFeed =
-    document.getElementById("telaFeed");
+    const arquivo = event.target.files[0];
 
-const nomeNavbar =
-    document.getElementById("nomeNavbar");
+    if (arquivo) {
 
-const nomePerfilFeed =
-    document.getElementById("nomePerfilFeed");
+        url_imagem = arquivo.name;
 
-const nomePost =
-    document.getElementById("nomePost");
+        console.log("Imagem selecionada:", url_imagem);
 
-const fotoNavbar =
-    document.getElementById("fotoNavbar");
+        // Mostra a foto escolhida
+        const leitor = new FileReader();
 
-const fotoPerfilFeed =
-    document.getElementById("fotoPerfilFeed");
+        leitor.onload = function (event) {
 
-const fotoPost =
-    document.getElementById("fotoPost");
+            fotoPerfil.src = event.target.result;
 
-const fotoMenu =
-    document.getElementById("fotoMenu");
+        };
 
+        leitor.readAsDataURL(arquivo);
 
-/* ==================================================
-   UPLOAD DA FOTO
-================================================== */
+    } else {
 
-inputUpload.addEventListener(
-    "change",
-    function (evento) {
-
-        const arquivo =
-            evento.target.files[0];
-
-
-        // Nenhum arquivo selecionado
-
-        if (!arquivo) {
-            return;
-        }
-
-
-        // Verifica se é uma imagem
-
-        if (!arquivo.type.startsWith("image/")) {
-
-            alert(
-                "Por favor, selecione uma imagem válida."
-            );
-
-            inputUpload.value = "";
-
-            return;
-        }
-
-
-        // Cria leitor da imagem
-
-        const leitor =
-            new FileReader();
-
-
-        leitor.onload =
-            function (evento) {
-
-                const imagem =
-                    evento.target.result;
-
-
-                /*
-                 * Coloca a imagem
-                 * dentro do círculo.
-                 */
-
-                previewFoto.src =
-                    imagem;
-
-
-                previewFoto.style.display =
-                    "block";
-
-
-                /*
-                 * Esconde o texto
-                 * "ADICIONAR FOTO".
-                 */
-
-                fotoPlaceholder.style.display =
-                    "none";
-
-            };
-
-
-        /*
-         * Lê a imagem como
-         * Base64.
-         */
-
-        leitor.readAsDataURL(
-            arquivo
-        );
+        console.log("Nenhum arquivo foi selecionado ❤️");
 
     }
-);
+});
 
 
-/* ==================================================
-   BOTÃO CONTINUAR
-================================================== */
+//botão
 
-btnContinuar.addEventListener(
-    "click",
-    function () {
+botaoContinuar.addEventListener("click", function () {
 
+    nome = campoNome.value;
 
-        /* ------------------------------------------
-           PEGA O NOME
-        ------------------------------------------- */
+    console.log("Nome:", nome);
 
-        let nomeUsuario =
-            nomeInput.value.trim();
+    criarusuario();
+
+});
 
 
-        /*
-         * Se não digitou nada,
-         * usa nome padrão.
-         */
+//post
 
-        if (nomeUsuario === "") {
+async function criarusuario() {
 
-            nomeUsuario =
-                "kuromi_girl";
+    const novo = {
+        nome: nome,
+        url: url_imagem
+    };
 
-        }
+    try {
 
+        const response = await fetch("http://localhost:3000/alunos", {
 
-        /*
-         * Adiciona @ automaticamente.
-         */
+            method: "POST",
 
-        if (
-            !nomeUsuario.startsWith("@")
-        ) {
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-            nomeUsuario =
-                "@" + nomeUsuario;
+            body: JSON.stringify(novo)
 
-        }
+        });
 
+        const dados = await response.json()
 
-        /* ------------------------------------------
-           TROCA DE TELA
-        ------------------------------------------- */
+        console.log(dados)
 
-        telaPerfil.classList.remove(
-            "ativa"
-        );
+    } catch (erro) {
 
-        telaFeed.classList.add(
-            "ativa"
-        );
-
-
-        /* ------------------------------------------
-           ENVIA O NOME
-        ------------------------------------------- */
-
-        nomeNavbar.textContent =
-            nomeUsuario;
-
-        nomePerfilFeed.textContent =
-            nomeUsuario;
-
-        nomePost.textContent =
-            nomeUsuario;
-
-
-        /* ------------------------------------------
-           PEGA A FOTO
-        ------------------------------------------- */
-
-        let imagemUsuario =
-            previewFoto.src;
-
-
-        /*
-         * Caso nenhuma foto tenha sido
-         * selecionada.
-         */
-
-        if (
-            !imagemUsuario ||
-            imagemUsuario ===
-            window.location.href
-        ) {
-
-            imagemUsuario =
-                "https://i.pravatar.cc/150?img=47";
-
-        }
-
-
-        /* ------------------------------------------
-           ENVIA A FOTO PARA O FEED
-        ------------------------------------------- */
-
-        fotoNavbar.src =
-            imagemUsuario;
-
-        fotoPerfilFeed.src =
-            imagemUsuario;
-
-        fotoPost.src =
-            imagemUsuario;
-
-        fotoMenu.src =
-            imagemUsuario;
+        console.log("Erro ao criar usuário:", erro);
 
     }
-);
 
-
-/* ==================================================
-   SISTEMA DE CURTIDA
-================================================== */
-
-const btnCurtir =
-    document.getElementById(
-        "btnCurtir"
-    );
-
-const contadorCurtidas =
-    document.getElementById(
-        "contadorCurtidas"
-    );
-
-
-let curtidas = 0;
-
-let usuarioCurtiu = false;
-
-
-/* ==================================================
-   CLICK NO CURTIR
-================================================== */
-
-btnCurtir.addEventListener(
-    "click",
-    function () {
-
-
-        /*
-         * CURTIR
-         */
-
-        if (
-            usuarioCurtiu === false
-        ) {
-
-            curtidas++;
-
-            usuarioCurtiu =
-                true;
-
-            btnCurtir.classList.add(
-                "curtido"
-            );
-
-            btnCurtir.textContent =
-                "♥";
-
-        }
-
-
-        /*
-         * DESCURTIR
-         */
-
-        else {
-
-            curtidas--;
-
-            usuarioCurtiu =
-                false;
-
-            btnCurtir.classList.remove(
-                "curtido"
-            );
-
-            btnCurtir.textContent =
-                "♡";
-
-        }
-
-
-        /* ------------------------------------------
-           ATUALIZA CONTADOR
-        ------------------------------------------- */
-
-        contadorCurtidas.innerHTML =
-
-            `<strong>
-                ${curtidas}
-                curtida${curtidas === 1 ? "" : "s"}
-            </strong>`;
-
-    }
-);
+}

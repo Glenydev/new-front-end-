@@ -1,0 +1,403 @@
+RockGram — index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RockGram</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+
+    <!-- ==================================================
+         TELA 1 - CRIAÇÃO DO PERFIL
+    =================================================== -->
+
+    <section id="telaPerfil" class="tela ativa">
+
+        <div class="efeito-fundo"></div>
+
+        <div class="perfil-container">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                <span>ROCK</span>GRAM
+            </div>
+
+            <p class="subtitulo">
+                SUA REDE. SEU SOM. SEU ROCK.
+            </p>
+
+
+            <!-- CARD -->
+
+            <div class="card-perfil">
+
+                <h1>CRIE SEU PERFIL</h1>
+
+                <p class="descricao">
+                    Entre para a comunidade e compartilhe sua paixão pelo rock.
+                </p>
+
+
+                <!-- ==========================================
+                     FOTO DE PERFIL
+                =========================================== -->
+
+                <label for="meu-upload" class="foto-area">
+
+                    <div
+                        id="fotoPlaceholder"
+                        class="foto-placeholder"
+                    >
+
+                        <span>+</span>
+
+                        <p>
+                            ADICIONAR FOTO
+                        </p>
+
+                    </div>
+
+
+                    <img
+                        id="previewFoto"
+                        src=""
+                        alt="Pré-visualização da foto"
+                    >
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="meu-upload"
+                    accept="image/*"
+                >
+
+
+                <!-- ==========================================
+                     NOME
+                =========================================== -->
+
+                <label
+                    for="nome"
+                    class="label-nome"
+                >
+                    NOME DE USUÁRIO
+                </label>
+
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Ex: rockeiro123"
+                    autocomplete="off"
+                >
+
+
+                <!-- ==========================================
+                     BOTÃO
+                =========================================== -->
+
+                <button id="btnContinuar">
+
+                    ENTRAR NO ROCKGRAM
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+
+            <p class="rodape">
+                ♫ FEITO PARA QUEM VIVE O ROCK ♫
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         TELA 2 - FEED
+    =================================================== -->
+
+    <section id="telaFeed" class="tela">
+
+
+        <!-- ==========================================
+             NAVBAR
+        =========================================== -->
+
+        <nav class="navbar">
+
+            <div class="logo-navbar">
+
+                <span>ROCK</span>GRAM
+
+            </div>
+
+
+            <div class="usuario-navbar">
+
+                <span id="nomeNavbar">
+                    @usuario
+                </span>
+
+
+                <img
+                    id="fotoNavbar"
+                    src=""
+                    alt="Foto do usuário"
+                >
+
+            </div>
+
+        </nav>
+
+
+
+        <!-- ==========================================
+             FEED
+        =========================================== -->
+
+        <main class="feed">
+
+
+            <div class="titulo-feed">
+
+                <h1>
+                    FEED
+                </h1>
+
+                <div class="linha-vermelha"></div>
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 POSTAGEM
+            =========================================== -->
+
+            <article class="post">
+
+
+                <!-- CABEÇALHO DO POST -->
+
+                <div class="post-header">
+
+
+                    <img
+                        id="fotoPerfilFeed"
+                        src=""
+                        alt="Foto do perfil"
+                    >
+
+
+                    <div>
+
+                        <strong id="nomePerfilFeed">
+                            @usuario
+                        </strong>
+
+                        <span>
+                            ROCK CITY
+                        </span>
+
+                    </div>
+
+
+                    <button class="mais">
+                        ⋮
+                    </button>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     IMAGEM DA POSTAGEM
+                =========================================== -->
+
+                <div class="imagem-post">
+
+                    <img
+                        id="fotoPost"
+                        src=""
+                        alt="Foto da postagem"
+                    >
+
+
+                    <div class="selo-rock">
+                        ROCK
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     BOTÕES
+                =========================================== -->
+
+                <div class="acoes">
+
+
+                    <button
+                        id="btnCurtir"
+                        class="btn-curtir"
+                        type="button"
+                        aria-label="Curtir postagem"
+                    >
+                        ♡
+                    </button>
+
+
+                    <button
+                        class="btn-comentario"
+                        type="button"
+                    >
+                        ♧
+                    </button>
+
+
+                    <button
+                        class="btn-compartilhar"
+                        type="button"
+                    >
+                        ↗
+                    </button>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     CURTIDAS
+                =========================================== -->
+
+                <div
+                    id="contadorCurtidas"
+                    class="curtidas"
+                >
+
+                    <strong>
+                        0 curtidas
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ==========================================
+                     LEGENDA
+                =========================================== -->
+
+                <div class="legenda">
+
+
+                    <strong id="nomePost">
+                        @usuario
+                    </strong>
+
+
+                    <span>
+                        vivendo o rock, sentindo a música e deixando o som falar mais alto. 🤘
+                    </span>
+
+                </div>
+
+
+
+                <div class="comentarios">
+
+                    Ver todos os comentários
+
+                </div>
+
+
+                <div class="data">
+
+                    AGORA • ROCKGRAM
+
+                </div>
+
+            </article>
+
+        </main>
+
+
+
+        <!-- ==========================================
+             MENU INFERIOR
+        =========================================== -->
+
+        <footer class="menu-inferior">
+
+
+            <button type="button">
+                ⌂
+            </button>
+
+
+            <button type="button">
+                ⌕
+            </button>
+
+
+            <button
+                type="button"
+                class="botao-add"
+            >
+                +
+            </button>
+
+
+            <button type="button">
+                ♡
+            </button>
+
+
+            <div class="mini-perfil">
+
+                <img
+                    id="fotoMenu"
+                    src=""
+                    alt="Perfil"
+                >
+
+            </div>
+
+        </footer>
+
+    </section>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
